@@ -56,7 +56,8 @@ document.querySelectorAll(".services").forEach((service) => {
 });
 
 // ✅ Add Button for form
-function btnclick() {
+
+function sendMail(){
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const mobile = document.getElementById("mobile").value.trim();
@@ -67,14 +68,22 @@ function btnclick() {
     message.innerText = "Please fill in all fields.";
     return;
   }
-
-  // Show success message
-  message.style.color = "green";
-  message.innerHTML = '<i class="fa-solid fa-circle-info"></i> Email has been sent successfully!';
-
-  // Optional: clear input fields
-  document.getElementById("name").value = "";
-  document.getElementById("email").value = "";
-  document.getElementById("mobile").value = "";
+  
+  let parms={
+    name:document.getElementById("name").value,
+    email:document.getElementById("email").value,
+    mobile:document.getElementById("mobile").value
+  }
+  emailjs
+  .send("service_uun8pod","template_grii5hi",parms)
+  .then(()=>{
+    message.style.color = "green";
+    message.innerHTML = '<i class="fa-solid fa-circle-info"></i> Email has been sent successfully!';
+  })
+  .catch((error) => {
+      message.style.color = "red";
+      message.innerText = "Error sending email: " + error.text;
+      console.error("EmailJS error:", error);
+  });
 }
 

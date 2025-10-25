@@ -12,6 +12,16 @@
     <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <script type="text/javascript">
+      (function(){
+          emailjs.init({
+            publicKey: "i4VFMQSgJO-nT-ePO",
+          });
+      })();
+    </script>
   </head>
 
   <body>
@@ -214,7 +224,7 @@
               </span>
             </div>
           </div>
-          <button class="bookbtn" onclick="btnclick()">Book Now</button>
+          <button class="bookbtn" onclick="sendMail();">Book Now</button>
           <p id="message" style="color: green; margin-top: 10px;"></p>
         </div>
       </div>
