@@ -5,10 +5,12 @@ const noAdded=document.querySelector("#addItem2");
 const total=document.querySelector("#total");
 let totalamount=0;
 total.innerHTML=totalamount
+let arr=[]
 
 document.querySelectorAll(".services").forEach((service) => {
   const addDiv = service.querySelector(".addDiv");
   const removeDiv = service.querySelector(".removeDiv");
+  console.log(removeDiv)
   removeDiv.style.display = "none"; // start with remove hidden
 
   const serviceName = service.querySelector("span:nth-of-type(1)").innerText;
@@ -25,7 +27,8 @@ document.querySelectorAll(".services").forEach((service) => {
     const rowNumber = tableBody.rows.length + 1;
     const row = tableBody.insertRow();
     row.dataset.service = serviceName;
-
+    arr.push(serviceName)
+    console.log(arr)
     row.innerHTML = `
       <td>${rowNumber}</td>
       <td>${serviceName}</td>
@@ -44,8 +47,13 @@ document.querySelectorAll(".services").forEach((service) => {
     for (let row of tableBody.rows) {
       if (row.dataset.service === serviceName) {
         row.remove();
+        // arr.filter(()=>)
         break;
       }
+    }
+    console.log(arr.length);
+    if(arr.length==0){
+      noAdded.style.display="block";
     }
 
     // re-number rows after removal
@@ -72,7 +80,11 @@ function sendMail(){
   let parms={
     name:document.getElementById("name").value,
     email:document.getElementById("email").value,
-    mobile:document.getElementById("mobile").value
+    mobile:document.getElementById("mobile").value,
+    test:'test123',
+    items:arr.join(','),
+    totalPrice:totalamount,
+    qty:arr.length
   }
   emailjs
   .send("service_uun8pod","template_grii5hi",parms)
